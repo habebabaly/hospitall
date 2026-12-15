@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحتك | لوحة الأدمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f9;--card:#fff;--tx:#0f2530;--mut:#5f7681;--pri:#0a8f92;--pri2:#064e5c;--soft:#e6f4f4;--red:#d63a46;--redsoft:#fdecee;--ok:#1d9a5b;--oksoft:#e5f6ed;--bd:#e3eaee;--sh:0 1px 2px #0f25300d,0 4px 16px #0f25300a}
+@media(prefers-color-scheme:dark){:root{--bg:#0a151a;--card:#11222a;--tx:#e8f2f5;--mut:#8fa9b3;--soft:#12363a;--redsoft:#3a1a1e;--oksoft:#123323;--bd:#1f363f;--sh:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;line-height:1.6;font-size:15px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 14px;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px #0a8f9226}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--pri);color:var(--pri)}
+.p{background:var(--pri);border-color:var(--pri);color:#fff!important}.p:hover{background:var(--pri2);border-color:var(--pri2)}
+.x{color:var(--red);border-color:#d63a4644;background:var(--redsoft)}.x:hover{color:#fff;background:var(--red);border-color:var(--red)}
+[hidden]{display:none!important}a{color:var(--pri);text-decoration:none}
+#login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:32px 28px;text-align:center;box-shadow:var(--sh)}
+#login h2{margin:0 0 4px}#login p{color:var(--mut);margin:0 0 20px;font-size:14px}
+#login input,#login button{width:100%;margin-bottom:12px;padding:11px 14px}
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+header{background:var(--pri2);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+header>b{font-size:19px;padding:0 8px}header a{color:#fff}
+#tabs{display:flex;flex-direction:column;gap:4px;flex:1}
+#tabs button{background:transparent;border:0;color:#cfe6ea;text-align:start;padding:10px 14px;border-radius:10px}
+#tabs button:hover{background:#ffffff14;color:#fff}#tabs button.on{background:#fff;color:var(--pri2)}
+header span{display:flex;flex-direction:column;gap:6px;font-size:14px}
+header span button{background:#ffffff14;border:0;color:#fff;text-align:start}header span button:hover{background:#ffffff26;color:#fff}
+header span a{padding:6px 14px}
+main{padding:28px 32px 48px;max-width:1300px;width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;box-shadow:var(--sh);color:var(--mut);font-weight:600}
+.card b{display:block;font-size:32px;font-weight:800;color:var(--tx);margin-top:4px}
+.tool{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tool input[type=search]{flex:1;min-width:220px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:middle}
+th{color:var(--mut);font-weight:700;font-size:13px;background:var(--bg)}tr:last-child td{border-bottom:0}tbody tr:hover,tr:hover td{background:#0a8f920a}
+td small{color:var(--mut)}td button{padding:4px 11px;margin:2px;font-size:13px}tr.off td{opacity:.55}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--oksoft);color:var(--ok)}
+.tag.no{background:var(--redsoft);color:var(--red)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;width:min(460px,94vw);padding:24px}
+dialog h3{margin-top:0}dialog::backdrop{background:#0a151a99;backdrop-filter:blur(2px)}
+label{display:block;margin-bottom:12px;font-size:14px;color:var(--mut);font-weight:600}label input,label select,label textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+.form{max-width:680px;color:var(--tx)}.form p{display:flex;flex-wrap:wrap;gap:8px}
+.form p span{border:1px solid var(--bd);border-radius:10px;padding:4px 10px}
+#msg{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:92%;background:var(--tx);color:var(--card);padding:11px 20px;border-radius:12px;box-shadow:0 8px 24px #0004;font-weight:600}
+h1.title{margin:0 0 20px;font-size:24px}
+@media(max-width:800px){#app{grid-template-columns:1fr}header{position:static;height:auto;padding:14px}#tabs{flex-direction:row;flex-wrap:wrap}header span{flex-direction:row;flex-wrap:wrap}main{padding:18px 14px}}
+</style>
+</head>
+<body>
+<form id="login">
+  <h2>🩺 لوحة تحكم صحتك</h2><p>سجّل دخولك لإدارة العيادة</p>
+  <input id="u" placeholder="اليوزر" autocomplete="username" required>
+  <input id="pw" type="password" placeholder="الرقم السري" autocomplete="current-password" required>
+  <button class="p">دخول</button>
+  <a class="site" href="/">رجوع لصفحة المريض</a>
+</form>
+
+<div id="app" hidden>
+  <header><b>🩺 صحتك</b><nav id="tabs"></nav><span><a class="site" href="/">↗ فتح الموقع</a><button id="pass">تغيير الرقم السري</button> <button id="out">خروج</button></span></header>
+  <main id="view"></main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"><h3 id="dlgT"></h3><div id="dlgB"></div><button class="p" value="ok">حفظ</button> <button value="no" formnovalidate>إلغاء</button></form></dialog>
+<div id="msg" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const API=location.port==='8000'?'':'http://127.0.0.1:8000';
+const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const TABS={home:'نظرة عامة',bookings:'الحجوزات',doctors:'الدكاترة',patients:'المرضى',clinic:'بيانات العيادة'};
+document.querySelectorAll('a.site').forEach(a=>a.href=API+'/');
+// لو الصفحة اتفتحت كملف والسيرفر شغال، انقل للرابط الصح
+if(location.protocol==='file:')fetch(API+'/admin').then(r=>{if(r.ok)location.replace(API+'/admin')}).catch(()=>{});
+let token='',tab='home',data=null,q='',filter='booked';
+try{token=sessionStorage.getItem('admin')||''}catch(e){}
+// كل نص جاي من الداتا بيز لازم يعدي على esc قبل ما يتعرض
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(m){const e=$('#msg');e.textContent=m;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,3000)}
+function setToken(v){token=v;try{v?sessionStorage.setItem('admin',v):sessionStorage.removeItem('admin')}catch(e){}}
+async function api(path,body){
+  let res;
+  try{res=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined})}
+  catch(e){say('السيرفر مش شغال');throw e}
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok){
+    if(res.status===401&&path!=='/api/admin/login'){setToken('');show(false)}
+    say(d.detail==='Not Found'?'السيرفر شغال بنسخة قديمة، اقفله وشغّل start.bat من الفولدر الجديد':typeof d.detail==='string'?d.detail:'راجع البيانات');throw new Error(res.status);
+  }
+  return d;
+}
+function show(on){$('#app').hidden=!on;$('#login').hidden=on}
+async function load(){data=await api('/api/admin/overview');show(true);draw()}
+async function act(path,body={}){await api(path,body);await load();say('تم ✅')}
+function ask(title,html){
+  return new Promise(done=>{
+    const d=$('#dlg');$('#dlgT').textContent=title;$('#dlgB').innerHTML=html;d.returnValue='no';
+    d.onclose=()=>done(d.returnValue==='ok'?Object.fromEntries(new FormData($('#dlgForm'))):null);
+    d.showModal();
+  });
+}
+const table=(head,rows)=>`<div class="wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${head.length}">لا توجد بيانات</td></tr>`}</table></div>`;
+const match=(...v)=>!q||v.join(' ').toLowerCase().includes(q.toLowerCase());
+const btn=(a,id,label,cls='')=>`<button class="${cls}" data-a="${a}" data-id="${esc(id)}">${label}</button>`;
+
+const VIEWS={
+  home(){
+    const b=data.bookings.filter(x=>x.status==='booked'),today=data.now.slice(0,10);
+    return `<div class="cards">${[['حجوزات النهارده',b.filter(x=>x.date===today).length],['حجوزات قادمة',b.filter(x=>x.date+'T'+x.time>data.now).length],['حجوزات ملغية',data.bookings.length-b.length],['المرضى',data.patients.length],['الدكاترة المتاحين',data.doctors.filter(d=>d.active).length],['إجمالي الكشوفات (ج.م)',b.reduce((s,x)=>s+x.price,0)]].map(([n,v])=>`<div class="card">${n}<b>${v}</b></div>`).join('')}</div>`;
+  },
+  bookings(){
+    return table(['الميعاد','المريض','الموبايل','الدكتور','الكشف','الدفع','الحالة','تحكم'],data.bookings.filter(b=>(filter==='all'||b.status===filter)&&match(b.patient,b.phone,b.doctor,b.specialty,b.date)).map(b=>`<tr class="${b.status==='booked'?'':'off'}"><td>${b.date}<br>${b.time}</td><td>${esc(b.patient)}</td><td dir="ltr">${esc(b.phone)}</td><td>${esc(b.doctor)}<br><small>${esc(b.specialty)}</small></td><td>${b.price}</td><td>${esc(b.payment_method)}</td><td>${b.status==='booked'?'<span class="tag">مؤكد</span>':'<span class="tag no">ملغي</span>'}</td><td>${b.status==='booked'?btn('move',b.id,'تغيير الميعاد')+btn('cancel',b.id,'إلغاء','x'):''}${btn('delBooking',b.id,'مسح','x')}</td></tr>`));
+  },
+  doctors(){
+    return table(['الاسم','التخصص','الكشف','المكان','المواعيد اليومية','الحالة','تحكم'],data.doctors.filter(d=>match(d.name,d.specialty,d.location)).map(d=>`<tr class="${d.active?'':'off'}"><td>${esc(d.name)}</td><td>${esc(d.specialty)}</td><td>${d.fee}</td><td>${esc(d.location)}</td><td dir="ltr">${d.daily_times.join(', ')}</td><td>${d.active?'<span class="tag">متاح</span>':'<span class="tag no">موقوف</span>'}</td><td>${btn('editDoctor',d.id,'تعديل')}${btn('toggle',d.id,d.active?'إيقاف':'تشغيل',d.active?'x':'')}</td></tr>`));
+  },
+  patients(){
+    return table(['الاسم','الإيميل','الموبايل','عدد الحجوزات','تاريخ التسجيل','تحكم'],data.patients.filter(p=>match(p.name,p.email,p.phone)).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.email)}</td><td dir="ltr">${esc(p.phone)}</td><td>${p.bookings}</td><td>${esc(p.created_at.slice(0,10))}</td><td>${btn('bookFor',p.id,'احجزله')}${btn('resetPass',p.id,'رقم سري جديد')}${btn('delPatient',p.id,'مسح','x')}</td></tr>`));
+  },
+  clinic(){
+    const c=data.clinic,f=(k,l,type='text')=>`<label>${l}<input name="${k}" type="${type}" value="${esc(c[k])}"></label>`;
+    return `<form id="clinicForm" class="card form">${f('name','اسم العيادة')}${f('address','العنوان')}${f('working_hours','مواعيد العمل (النص اللي بيظهر للمريض)')}${f('cancellation_policy','سياسة الإلغاء (النص)')}${f('cancel_hours','أقل مدة للإلغاء بالساعات','number')}
+    <label>أيام الإجازة</label><p>${DAYS.map(d=>`<span style="margin-inline-end:10px"><input type="checkbox" name="day" value="${d}" ${(c.closed_days||[]).includes(d)?'checked':''}> ${d}</span>`).join('')}</p>
+    <label>الأسئلة الشائعة (كل سطر: السؤال | الإجابة)<textarea name="faqs" rows="6">${esc((c.faqs||[]).map(x=>x.question+' | '+x.answer).join('\n'))}</textarea></label><button class="p">حفظ التعديلات</button></form>`;
+  }
+};
+
+function tools(){
+  if(tab==='home'||tab==='clinic')return '';
+  return `<div class="tool"><input type="search" id="q" placeholder="🔍 ابحث بالاسم أو الموبايل..." value="${esc(q)}">${tab==='bookings'?`<select id="filter">${[['booked','المؤكدة'],['cancelled','الملغية'],['all','الكل']].map(([v,l])=>`<option value="${v}" ${v===filter?'selected':''}>${l}</option>`).join('')}</select>`:''}${tab==='doctors'?'<button class="p" data-a="addDoctor">+ دكتور جديد</button>':''}</div>`;
+}
+function draw(){
+  $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${v}</button>`).join('');
+  $('#view').innerHTML=`<h1 class="title">${TABS[tab]}</h1>`+tools()+`<div id="body">${VIEWS[tab]()}</div>`;
+  const s=$('#q');if(s)s.oninput=()=>{q=s.value;$('#body').innerHTML=VIEWS[tab]()};
+  const f=$('#filter');if(f)f.onchange=()=>{filter=f.value;$('#body').innerHTML=VIEWS[tab]()};
+  const c=$('#clinicForm');
+  if(c)c.onsubmit=e=>{
+    e.preventDefault();const fd=new FormData(c),o=Object.fromEntries(fd);
+    act('/api/admin/clinic',{...o,cancel_hours:+o.cancel_hours,closed_days:fd.getAll('day'),faqs:o.faqs.split('\n').filter(l=>l.includes('|')).map(l=>{const i=l.indexOf('|');return{question:l.slice(0,i).trim(),answer:l.slice(i+1).trim()}})});
+  };
+}
+
+async function freeSlots(doctorId){const r=await api('/api/data');const d=r.doctors.find(x=>x.id===doctorId);return d?d.available_slots:[]}
+const slotSelect=slots=>`<label>الميعاد<select name="slot" required>${slots.map(s=>`<option value="${s.date}|${s.time}">${s.day} ${s.date} - ${s.time}</option>`).join('')}</select></label>`;
+
+async function doctorForm(d){
+  const specs=[...new Set(data.doctors.map(x=>x.specialty))];
+  const f=(k,l,v,extra='')=>`<label>${l}<input name="${k}" value="${esc(v)}" ${extra}></label>`;
+  const o=await ask(d?'تعديل دكتور':'دكتور جديد',
+    f('name','الاسم',d?.name??'د. ','required')+f('name_en','الاسم بالإنجليزي (اختياري)',d?.name_en??'')+
+    f('specialty','التخصص',d?.specialty??'','required list="specs"')+`<datalist id="specs">${specs.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>`+
+    f('fee','سعر الكشف',d?.fee??300,'type="number" min="0" required')+f('location','المكان',d?.location??'الإسكندرية - ','required')+
+    f('times','المواعيد اليومية (مثال: 10:30, 14:00)',d?d.daily_times.join(', '):'10:00, 14:00','required dir="ltr"'));
+  if(!o)return;
+  const {times,...rest}=o;
+  await act('/api/admin/doctors'+(d?'/'+d.id:''),{...rest,fee:+o.fee,daily_times:times.split(/[,،]/).map(x=>x.trim()).filter(Boolean),active:d?!!d.active:true});
+}
+
+const ACTIONS={
+  async cancel(id){if(confirm('تلغي الحجز ده؟'))await act(`/api/admin/bookings/${id}/cancel`)},
+  async delBooking(id){if(confirm('تمسح الحجز نهائياً؟'))await act(`/api/admin/bookings/${id}/delete`)},
+  async move(id){
+    const b=data.bookings.find(x=>x.id==id),slots=await freeSlots(b.doctor_id);
+    if(!slots.length)return say('مفيش مواعيد فاضية للدكتور ده');
+    const o=await ask('تغيير ميعاد '+b.patient,slotSelect(slots));
+    if(o){const[date,time]=o.slot.split('|');await act(`/api/admin/bookings/${id}/move`,{date,time})}
+  },
+  async addDoctor(){await doctorForm()},
+  async editDoctor(id){await doctorForm(data.doctors.find(x=>x.id===id))},
+  async toggle(id){
+    const d=data.doctors.find(x=>x.id===id);
+    if(d.active&&!confirm('إيقاف الدكتور هيلغي حجوزاته القادمة. متأكد؟'))return;
+    await act('/api/admin/doctors/'+id,{...d,active:!d.active});
+  },
+  async bookFor(id){
+    const first=await ask('اختار الدكتور',`<label>الدكتور<select name="doctor">${data.doctors.filter(d=>d.active).map(d=>`<option value="${esc(d.id)}">${esc(d.name)} - ${esc(d.specialty)}</option>`).join('')}</select></label>`);
+    if(!first)return;
+    const slots=await freeSlots(first.doctor);
+    if(!slots.length)return say('مفيش مواعيد فاضية');
+    const o=await ask('اختار الميعاد',slotSelect(slots));
+    if(o){const[date,time]=o.slot.split('|');await act('/api/admin/bookings',{patient_id:+id,doctor_id:first.doctor,date,time})}
+  },
+  async resetPass(id){const o=await ask('رقم سري جديد للمريض','<label>الرقم السري<input name="password" minlength="6" required></label>');if(o)await act(`/api/admin/patients/${id}/password`,o)},
+  async delPatient(id){if(confirm('تمسح المريض وكل حجوزاته نهائياً؟'))await act(`/api/admin/patients/${id}/delete`)}
+};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;q='';load().catch(()=>{});return}
+  const a=e.target.closest('[data-a]');if(a)ACTIONS[a.dataset.a](a.dataset.id).catch(()=>{});
+});
+$('#login').onsubmit=async e=>{
+  e.preventDefault();
+  try{const r=await api('/api/admin/login',{username:$('#u').value,password:$('#pw').value});setToken(r.token);$('#pw').value='';await load()}catch(err){}
+};
+$('#out').onclick=async()=>{await api('/api/admin/logout',{}).catch(()=>{});setToken('');show(false)};
+$('#pass').onclick=async()=>{const o=await ask('تغيير الرقم السري','<label>الرقم السري الجديد<input type="password" name="password" minlength="4" required></label>');if(o){await api('/api/admin/password',o);say('اتغير ✅')}};
+if(token)load().catch(()=>{});
+</script>
+</body>
+</html>
